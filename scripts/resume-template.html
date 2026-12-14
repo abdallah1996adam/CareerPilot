@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{NAME}} — Resume</title>
+
+    <!--
+      ONE-PAGE RESUME TEMPLATE
+      - Replace every {{TOKEN}} with real content.
+      - Duplicate an <article class="entry"> block for each role or project.
+      - Keep the PDF to one page: 2-4 bullets per role, 1-2 lines per project.
+      - System fonts only; no network requests.
+      - Render with: node scripts/make-pdf.mjs path/to/resume.html
+    -->
+
+    <style>
+      @page {
+        size: A4;
+      }
+
+      :root {
+        --ink: #17202a;
+        --muted: #5b6770;
+        --accent: #1d4ed8;
+        --rule: #d7dde3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        font-size: 10pt;
+        line-height: 1.32;
+        color: var(--ink);
+        background: #eef1f4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 13mm 15mm;
+        background: #fff;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* Header ------------------------------------------------------------ */
+
+      header {
+        margin-bottom: 3.5mm;
+        padding-bottom: 3mm;
+        border-bottom: 1.2pt solid var(--accent);
+      }
+
+      .name {
+        margin: 0;
+        font-size: 21pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .headline {
+        margin: 1mm 0 0;
+        color: var(--accent);
+        font-size: 10.5pt;
+        font-weight: 600;
+      }
+
+      .contact {
+        margin: 2mm 0 0;
+        color: var(--muted);
+        font-size: 9pt;
+      }
+
+      .contact span,
+      .contact a {
+        white-space: nowrap;
+      }
+
+      .contact .sep {
+        margin: 0 1.2mm;
+        color: var(--rule);
+      }
+
+      /* Sections ---------------------------------------------------------- */
+
+      .section {
+        margin-top: 3.5mm;
+      }
+
+      .section h2 {
+        margin: 0 0 1.5mm;
+        color: var(--accent);
+        font-size: 9pt;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .section > p {
+        margin: 0;
+      }
+
+      /* Entries ----------------------------------------------------------- */
+
+      .entry {
+        margin-top: 2.5mm;
+        page-break-inside: avoid;
+      }
+
+      .entry:first-of-type {
+        margin-top: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4mm;
+      }
+
+      .entry-title {
+        margin: 0;
+        font-size: 10.5pt;
+        line-height: 1.2;
+      }
+
+      .entry-sub {
+        margin: 0.4mm 0 0;
+        color: var(--muted);
+        font-size: 9.2pt;
+      }
+
+      .entry-date {
+        margin: 0;
+        color: var(--muted);
+        font-size: 9pt;
+        white-space: nowrap;
+      }
+
+      .bullets {
+        margin: 1mm 0 0;
+        padding-left: 4.5mm;
+      }
+
+      .bullets li {
+        margin: 0.5mm 0;
+      }
+
+      .bullets li::marker {
+        color: var(--accent);
+      }
+
+      /* Skills ------------------------------------------------------------ */
+
+      .skills {
+        display: grid;
+        gap: 1mm;
+        margin: 0;
+      }
+
+      .skills > div {
+        display: grid;
+        grid-template-columns: 27mm 1fr;
+        gap: 2mm;
+      }
+
+      .skills dt {
+        font-weight: 600;
+      }
+
+      .skills dd {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      /* Print ------------------------------------------------------------- */
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .page {
+          width: auto;
+          min-height: auto;
+          margin: 0;
+          padding: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <header>
+        <h1 class="name">{{NAME}}</h1>
+        <!-- Optional: remove the headline if the summary already states the target role. -->
+        <p class="headline">{{HEADLINE}}</p>
+        <p class="contact">
+          <a href="mailto:{{EMAIL}}">{{EMAIL}}</a>
+          <span class="sep">•</span>
+          <span>{{PHONE}}</span>
+          <span class="sep">•</span>
+          <span>{{LOCATION}}</span>
+          <span class="sep">•</span>
+          <a href="{{LINKEDIN_URL}}">{{LINKEDIN_LABEL}}</a>
+          <span class="sep">•</span>
+          <a href="{{GITHUB_URL}}">{{GITHUB_LABEL}}</a>
+        </p>
+      </header>
+
+      <section class="section">
+        <h2>Summary</h2>
+        <p>{{SUMMARY}}</p>
+      </section>
+
+      <section class="section">
+        <h2>Experience</h2>
+
+        <!-- Duplicate this block for each role, most recent first. -->
+        <article class="entry">
+          <div class="entry-head">
+            <div>
+              <h3 class="entry-title">{{JOB_TITLE}}</h3>
+              <p class="entry-sub">{{COMPANY}} · {{JOB_LOCATION}}</p>
+            </div>
+            <p class="entry-date">{{START_DATE}} – {{END_DATE}}</p>
+          </div>
+          <ul class="bullets">
+            <li>{{ACHIEVEMENT_1}}</li>
+            <li>{{ACHIEVEMENT_2}}</li>
+            <li>{{ACHIEVEMENT_3}}</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Projects</h2>
+
+        <!-- Duplicate this block for each project. -->
+        <article class="entry">
+          <div class="entry-head">
+            <div>
+              <h3 class="entry-title">
+                <a href="{{PROJECT_URL}}">{{PROJECT_NAME}}</a>
+              </h3>
+              <p class="entry-sub">{{PROJECT_STACK}}</p>
+            </div>
+            <p class="entry-date">{{PROJECT_DATE}}</p>
+          </div>
+          <ul class="bullets">
+            <li>{{PROJECT_DETAIL}}</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Languages</dt>
+            <dd>{{LANGUAGES}}</dd>
+          </div>
+          <div>
+            <dt>Frameworks</dt>
+            <dd>{{FRAMEWORKS}}</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>{{TOOLS}}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section">
+        <h2>Education</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <div>
+              <h3 class="entry-title">{{DEGREE}}</h3>
+              <p class="entry-sub">{{SCHOOL}} · {{SCHOOL_LOCATION}}</p>
+            </div>
+            <p class="entry-date">{{EDUCATION_DATES}}</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

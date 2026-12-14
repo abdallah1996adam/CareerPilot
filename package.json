@@ -1,0 +1,13 @@
+{
+  "name": "careerpilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared workspace for six AI agents to run the CareerPilot job search pipeline.",
+  "dependencies": {
+    "puppeteer": "^26.1.0"
+  },
+  "allowScripts": {
+    "puppeteer@26.1.0": true
+  }
+}

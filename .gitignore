@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+.opencode/
+
+# Local secrets. Keep the example template available to share.
+.env
+.env.*
+!.env.example
+
+# Personal job search and outreach data
+jobs/
+tracker.json
+
+# Resumes and generated PDFs
+*.pdf
