@@ -4,20 +4,20 @@
 
 # CareerPilot
 
-CareerPilot is a job-search workflow run by six specialized agents in one Discord channel, connected through Switch tools. They handle job searching, research, and writing, with local command-line tools in this repository supporting the work.
+CareerPilot is a job-search workflow run by six specialized agents in one Discord channel, connected through Switch AI console. They handle job searching, research, and writing, with local command-line tools in this repository supporting the work.
 
 You make every decision. The agents prepare information and drafts; they never apply, email, or message anyone on your behalf. You choose what to pursue and send every communication yourself.
 
 ## 🤖 The six agents
 
-| Agent | Role |
-| --- | --- |
-| 🎯 `@scout` | Saves your resume and preferences, finds matching jobs, and opens a Discord thread for each job. |
-| 🔍 `@research` | Summarizes each company and identifies 2–3 engineers you could ask for a referral. |
-| 📄 `@resume` | Writes a one-page resume tailored to each job, using only information that is true. |
-| ✉️ `@email` | Drafts referral emails and one-click Gmail compose links; prepares follow-ups when you ask. |
-| 💬 `@linkedin` | Drafts connection notes and follow-up messages for you to send. |
-| 🧠 `@prep` | After a company replies, prepares interview topics, likely questions, and a plan. |
+| Agent          | Role                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------ |
+| 🎯 `@scout`    | Saves your resume and preferences, finds matching jobs, and opens a Discord thread for each job. |
+| 🔍 `@research` | Summarizes each company and identifies 2–3 engineers you could ask for a referral.               |
+| 📄 `@resume`   | Writes a one-page resume tailored to each job, using only information that is true.              |
+| ✉️ `@email`    | Drafts referral emails and one-click Gmail compose links; prepares follow-ups when you ask.      |
+| 💬 `@linkedin` | Drafts connection notes and follow-up messages for you to send.                                  |
+| 🧠 `@prep`     | After a company replies, prepares interview topics, likely questions, and a plan.                |
 
 ## 🧰 Tools included in this repository
 
@@ -46,11 +46,11 @@ cp .env.example .env
 
 Add the keys for the services you want to use to `.env`:
 
-| Environment variable | Used for |
-| --- | --- |
-| `JSEARCH_RAPIDAPI_KEY` | JSearch job listings through RapidAPI |
-| `SERPAPI_KEY` | Google Jobs and Google organic search |
-| `HUNTER_API_KEY` | Hunter domain search, email finding, and verification |
+| Environment variable   | Used for                                              |
+| ---------------------- | ----------------------------------------------------- |
+| `JSEARCH_RAPIDAPI_KEY` | JSearch job listings through RapidAPI                 |
+| `SERPAPI_KEY`          | Google Jobs and Google organic search                 |
+| `HUNTER_API_KEY`       | Hunter domain search, email finding, and verification |
 
 The search providers are optional and can be used independently. With no JSearch or SerpApi key, the job search command returns an empty JSON array and prints a message explaining which providers were skipped. Hunter commands report that the integration is disabled when its key is missing.
 
