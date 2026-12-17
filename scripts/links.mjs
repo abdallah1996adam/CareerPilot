@@ -1,14 +1,5 @@
 #!/usr/bin/env node
-/**
- * links.mjs
- *
- * Build shareable compose links without any dependencies.
- *
- * Usage:
- *   node scripts/links.mjs gmail [--to a@b.com] --subject "..." --body "..."
- *
- * Prints a Gmail compose URL with every parameter percent-encoded.
- */
+
 
 import process from 'node:process';
 
