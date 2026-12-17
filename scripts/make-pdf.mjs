@@ -22,11 +22,7 @@ function fail(message) {
   process.exitCode = 1;
 }
 
-/**
- * Count pages without pulling in a PDF parser. Chrome writes one
- * "/Type /Page" dictionary per page. If the file uses object streams, fall
- * back to the page tree's "/Count" (the largest one is the root).
- */
+
 function countPages(pdf) {
   // Puppeteer returns a Buffer in some versions and a Uint8Array in others;
   // Buffer.from normalises both before decoding.
