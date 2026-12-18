@@ -12,8 +12,6 @@
  * HUNTER_API_KEY is read from .env via process.loadEnvFile() and is never
  * printed. If the key is empty, the script prints {"enabled": false}.
  *
- * If --out already exists, the cached JSON is printed instead of calling the
- * API, which saves credits.
  */
 
 import process from 'node:process';
@@ -45,9 +43,8 @@ loadEnvironment();
 const API_BASE = 'https://api.hunter.io/v2';
 const KEY = process.env.HUNTER_API_KEY?.trim() || '';
 
-// ---------------------------------------------------------------------------
+
 // Small helpers
-// ---------------------------------------------------------------------------
 
 function cleanString(value) {
   if (value === null || value === undefined) return null;
