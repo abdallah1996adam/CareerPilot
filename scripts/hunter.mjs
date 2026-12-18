@@ -75,9 +75,9 @@ function redact(value) {
   return text.replace(/\s+/g, ' ').trim().slice(0, 300);
 }
 
-// ---------------------------------------------------------------------------
+
 // Hunter requests
-// ---------------------------------------------------------------------------
+
 
 function describeApiError(status, body) {
   const errors = Array.isArray(body?.errors) ? body.errors : [];
