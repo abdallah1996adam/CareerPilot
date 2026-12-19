@@ -70,8 +70,6 @@ async function main() {
   try {
     browser = await puppeteer.launch({
       headless: true,
-      // The input is local, trusted HTML. The Chromium sandbox is often
-      // unavailable on Linux when user namespaces are restricted.
       args: ['--no-sandbox', '--disable-setuid-sandbox'],
     });
 
