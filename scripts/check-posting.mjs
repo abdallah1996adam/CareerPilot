@@ -8,7 +8,6 @@
  *   node scripts/check-posting.mjs --url "https://jobs.lever.co/acme/1234..."
  *   node scripts/check-posting.mjs --company "Razorpay" --title "Frontend Engineer"
  *
- * No dependencies and no API key. Prints a JSON object to stdout.
  */
 
 import process from 'node:process';
