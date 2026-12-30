@@ -5,8 +5,6 @@
  * Tiny SerpApi Google search helper for research. Prints organic results as
  * {title, link, snippet}. The API key is read from .env and never printed.
  *
- * Usage:
- *   node scripts/serp.mjs "query text" [--gl fr] [--hl fr] [--num 10]
  */
 
 import process from 'node:process';
