@@ -12,7 +12,7 @@
  *   node scripts/search-jobs.mjs --query "..." --location "..." [--days 14]
  *
  * No dependencies. API keys are read from .env via process.loadEnvFile().
- * Keys are never printed.
+
  */
 
 import process from 'node:process';
