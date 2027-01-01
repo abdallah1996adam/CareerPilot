@@ -17,7 +17,7 @@ import process from 'node:process';
 
 // ---------------------------------------------------------------------------
 // Environment
-// ---------------------------------------------------------------------------
+
 
 const API_KEY_NAMES = ['JSEARCH_RAPIDAPI_KEY', 'SERPAPI_KEY', 'HUNTER_API_KEY'];
 
